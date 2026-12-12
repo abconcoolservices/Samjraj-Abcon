@@ -56,8 +56,8 @@ export default function AmcPage() {
         title="AC AMC"
         highlight="Plans"
         text="Keep your AC in top condition all year round. We schedule every service for you — you just enjoy the cooling."
-        image="/images/pages/amc-technician.webp"
-        alt="Samraj Abcon technician servicing an outdoor AC unit"
+        image="/images/pages/amc-technician-v2.webp"
+        alt="Samraj AC Service technician servicing an outdoor AC unit"
         bookLabel="Book AMC Now"
         bookMessage={messages.amc}
         trust={trust}
@@ -111,7 +111,7 @@ export default function AmcPage() {
                 }`}
               >
                 {plan.popular && (
-                  <span className="absolute -top-4 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wide text-white shadow-lg">
+                  <span className="absolute -top-4 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-amber-400 to-orange-500 px-4 py-1.5 text-xs font-extrabold uppercase tracking-wide text-white shadow-lg">
                     <Crown className="h-4 w-4" aria-hidden="true" /> Most Popular
                   </span>
                 )}
@@ -151,7 +151,7 @@ export default function AmcPage() {
       {/* who it's for */}
       <section className="mx-auto grid max-w-[1360px] items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-14 lg:px-8">
         <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] shadow-soft ring-1 ring-brand-100">
-          <Image src="/images/pages/commercial-rooftop.webp" alt="Samraj Abcon technician servicing rooftop commercial AC units" fill sizes="(max-width: 1024px) 100vw, 640px" quality={90} className="object-cover" />
+          <Image src="/images/pages/commercial-rooftop.webp" alt="Samraj AC Service technician servicing rooftop commercial AC units" fill sizes="(max-width: 1024px) 100vw, 640px" quality={90} className="object-cover" />
         </div>
         <div>
           <h2 className="font-heading text-[1.75rem] font-extrabold leading-tight text-ink sm:text-4xl">

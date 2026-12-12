@@ -10,7 +10,7 @@ export default function WhyChoose() {
       <div className="relative mx-auto grid max-w-[1360px] items-center gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[1fr_1.1fr] lg:px-8">
         <div data-reveal="left">
           <h2 className="font-heading text-[1.75rem] font-extrabold leading-tight text-ink sm:text-4xl">
-            Why Choose <span className="text-brand-700">Samraj Abcon?</span>
+            Why Choose <span className="text-brand-700">Samraj AC Service?</span>
           </h2>
           <ul className="mt-6 space-y-3.5">
             {reasons.map((r) => (

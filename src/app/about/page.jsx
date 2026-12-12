@@ -28,8 +28,8 @@ export default function AboutPage() {
           <span aria-hidden="true" className="absolute left-0 top-0 h-[92%] w-[92%] rounded-[28px] bg-gradient-to-br from-brand-200 to-brand-100" />
           <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] shadow-[0_30px_60px_-25px_rgb(10_42_107/0.55)] ring-1 ring-brand-100">
             <Image
-              src="/images/pages/contact-technician.webp"
-              alt="Samraj Abcon technician arriving for a service visit"
+              src="/images/pages/contact-technician-v2.webp"
+              alt="Samraj AC Service technician arriving for a service visit"
               fill
               sizes="(max-width: 1024px) 100vw, 640px"
               quality={90}

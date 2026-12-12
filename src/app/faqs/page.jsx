@@ -50,8 +50,8 @@ export default function FaqsPage() {
         title="Frequently Asked"
         highlight="Questions"
         text="Everything you want to know about our AC services, booking, pricing and AMC plans."
-        image="/images/pages/faq-ac-tools.webp"
-        alt="Opened split AC with a multimeter and a Samraj Abcon tool bag"
+        image="/images/pages/faq-ac-tools-v2.webp"
+        alt="Opened split AC with a multimeter and a Samraj AC Service tool bag"
         trust={trust}
       />
 

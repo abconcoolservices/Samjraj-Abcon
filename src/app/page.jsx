@@ -10,7 +10,7 @@ import BookCta from "@/components/BookCta";
 import Contact from "@/components/Contact";
 import { seo } from "@/data/seo";
 
-// the home page keeps the full title (no "| Samraj Abcon" suffix)
+// the home page keeps the full title (no "| Samraj AC Service" suffix)
 export const metadata = { title: { absolute: seo.title }, alternates: { canonical: "/" } };
 
 export default function Home() {

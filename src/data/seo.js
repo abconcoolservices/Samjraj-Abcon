@@ -6,11 +6,11 @@ export const baseUrl =
   site.url || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "");
 
 export const seo = {
-  title: "Samraj Abcon | AC Service & Repair in Bandra, Mumbai",
+  title: "Samraj AC Service | AC Repair in Bandra, Mumbai",
   description:
     "AC service, repair & installation for all brands in Bandra, Khar & Mahim, Mumbai. Jet cleaning, gas filling, PCB repair & AMC. Call 7081129816.",
   keywords: [
-    "Samraj Abcon",
+    "Samraj AC Service",
     "AC service Bandra West",
     "AC repair Mumbai",
     "AC installation Mumbai",
@@ -31,7 +31,7 @@ export const businessJsonLd = {
   description: seo.description,
   telephone: [`+91${site.phone}`, `+91${site.phone2}`],
   email: site.email,
-  ...(baseUrl ? { url: baseUrl, image: `${baseUrl}/opengraph-image.jpg`, logo: `${baseUrl}/images/logo.webp` } : {}),
+  ...(baseUrl ? { url: baseUrl, image: `${baseUrl}/opengraph-image.jpg`, logo: `${baseUrl}/images/logo-v2.webp` } : {}),
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address.street,

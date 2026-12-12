@@ -104,7 +104,7 @@ export default function Footer() {
               href={site.facebookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Samraj Abcon on Facebook"
+              aria-label="Samraj AC Service on Facebook"
               className="flex h-10 w-10 items-center justify-center rounded-full bg-[#1877f2] text-white transition hover:scale-110"
             >
               <FacebookIcon className="h-5 w-5" />
@@ -113,7 +113,7 @@ export default function Footer() {
               href={site.googleUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Samraj Abcon on Google"
+              aria-label="Samraj AC Service on Google"
               className="flex h-10 w-10 items-center justify-center rounded-full bg-white transition hover:scale-110"
             >
               <GoogleIcon className="h-5 w-5" />

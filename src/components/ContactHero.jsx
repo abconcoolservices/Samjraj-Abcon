@@ -101,8 +101,8 @@ export default function ContactHero() {
         <div className="anim-pop [--delay:0.25s] relative mx-auto w-full max-w-[640px] max-lg:order-1 max-lg:mt-3 max-lg:flex max-lg:min-h-[9rem] max-lg:flex-col lg:max-w-none">
           <div className="relative aspect-[3/2] max-lg:min-h-0 overflow-hidden shadow-[0_30px_60px_-25px_rgb(10_42_107/0.55)] ring-1 ring-brand-100 rounded-3xl">
             <Image
-              src="/images/pages/contact-technician.webp"
-              alt="Samraj Abcon technician ringing a doorbell for an AC service visit"
+              src="/images/pages/contact-technician-v2.webp"
+              alt="Samraj AC Service technician ringing a doorbell for an AC service visit"
               fill
               sizes="(max-width: 1024px) 100vw, 700px"
               loading="eager"

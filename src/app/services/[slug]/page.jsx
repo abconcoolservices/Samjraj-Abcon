@@ -165,11 +165,11 @@ export default async function ServicePage({ params }) {
       {/* why us: photo | list */}
       <section className="mx-auto grid max-w-[1360px] grid-cols-[minmax(0,1fr)] items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-14 lg:px-8">
         <div className="relative order-last aspect-[4/3] overflow-hidden rounded-[28px] shadow-soft ring-1 ring-brand-100 lg:order-none">
-          <Image src="/images/pages/contact-technician.webp" alt="Samraj Abcon technician at the door for a service visit" fill sizes="(max-width: 1024px) 100vw, 600px" className="object-cover" />
+          <Image src="/images/pages/contact-technician-v2.webp" alt="Samraj AC Service technician at the door for a service visit" fill sizes="(max-width: 1024px) 100vw, 600px" className="object-cover" />
         </div>
         <div>
           <h2 className="font-heading text-[1.75rem] font-extrabold leading-tight text-ink sm:text-4xl">
-            Why Book With <span className="text-brand-700">Samraj Abcon?</span>
+            Why Book With <span className="text-brand-700">Samraj AC Service?</span>
           </h2>
           <ul className="mt-6 space-y-3.5">
             {reasons.map((r) => (

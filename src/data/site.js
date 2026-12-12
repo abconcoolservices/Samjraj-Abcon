@@ -7,17 +7,17 @@ export const localityGroups = [
     places: ["Bandra West", "Bandra East", "Bandra Kurla Complex (BKC)", "Pali Hill", "Carter Road", "Bandstand", "Hill Road", "Linking Road", "Bandra Reclamation", "Kalanagar"],
   },
   { name: "Khar & Santacruz", places: ["Khar West", "Khar East", "Khar Station", "Santacruz West", "Santacruz East", "Vile Parle"] },
-  { name: "Mahim & Dadar", places: ["Mahim", "Mahim Station", "Shivaji Park", "Dadar West", "Matunga West"] },
+  { name: "Mahim & Dadar", places: ["Mahim", "Mahim Station", "Dharavi", "Matunga", "Shivaji Park", "Dadar West"] },
 ];
 export const localities = localityGroups.flatMap((g) => g.places);
 export const site = {
-  name: "Samraj Abcon AC Service",
-  shortName: "Samraj Abcon",
+  name: "Samraj AC Service",
+  shortName: "Samraj AC Service",
   tagline: "AC Service, Repair & Installation in Mumbai",
   phone: "7081129816", // main number (header button)
   phone2: "9118978483",
   whatsapp: "917081129816", // with country code, digits only
-  email: "abconcoolservices@gmail.com",
+  email: "samrajacservice@gmail.com",
   googleUrl: "https://share.google/GCKwkT1WAsCfjX9RE", // Google Business profile
   facebookUrl: "https://www.facebook.com/share/1YLfEbV2Kp/",
   // Live website address (no trailing slash). Leave empty until the domain is ready.
@@ -29,8 +29,8 @@ export const site = {
     state: "Maharashtra",
     pincode: "400050",
   },
-  serviceAreas: ["Bandra West, Bandra East,", "Mahim Station, Khar Station", "& Nearby Areas, Mumbai"], // one line each
-  nearbyAreas: ["Bandra East", "Mahim Station", "Khar Station"],
+  serviceAreas: ["Bandra West, Bandra East,", "Mahim Station, Khar Station,", "Matunga, Dharavi", "& Nearby Areas, Mumbai"], // one line each
+  nearbyAreas: ["Bandra East", "Mahim Station", "Khar Station", "Matunga", "Dharavi"],
 };
 
 const { street, area, city, pincode } = site.address;
@@ -58,7 +58,7 @@ export const isActive = (pathname, href) =>
 export const whatsappLink = (message) => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 
 export const messages = {
-  book: "Hi Samraj Abcon! I would like to book an AC service.",
-  amc: "Hi Samraj Abcon! I would like to know about your AMC (Annual Maintenance Contract) plans.",
-  service: (name) => `Hi Samraj Abcon! I would like to book: ${name}.`,
+  book: "Hi Samraj AC Service! I would like to book an AC service.",
+  amc: "Hi Samraj AC Service! I would like to know about your AMC (Annual Maintenance Contract) plans.",
+  service: (name) => `Hi Samraj AC Service! I would like to book: ${name}.`,
 };

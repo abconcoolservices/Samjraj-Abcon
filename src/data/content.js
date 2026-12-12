@@ -92,9 +92,9 @@ export const moreFaqs = {
     },
     {
       q: "Kaun-kaun se areas cover karte hain?",
-      a: "Bandra West aur aas-paas ke areas jaise Khar, Santacruz, Mahim aur Bandra East.",
+      a: "Mumbai mein Bandra West, Bandra East, Mahim Station, Khar Station, Matunga, Dharavi aur aas-paas ke areas.",
       qEn: "Which areas do you cover?",
-      aEn: "Bandra West and nearby areas such as Khar, Santacruz, Mahim and Bandra East.",
+      aEn: "Bandra West, Bandra East, Mahim Station, Khar Station, Matunga, Dharavi and nearby areas in Mumbai.",
     },
   ],
   "Pricing & Payment": [
