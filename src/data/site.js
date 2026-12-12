@@ -20,8 +20,8 @@ export const site = {
   email: "samrajacservice@gmail.com",
   googleUrl: "https://share.google/GCKwkT1WAsCfjX9RE", // Google Business profile
   facebookUrl: "https://www.facebook.com/share/1YLfEbV2Kp/",
-  // Live website address (no trailing slash). Leave empty until the domain is ready.
-  url: "",
+  // Live website address (no trailing slash). Used for canonical links, sitemap, robots and share images.
+  url: "https://www.samrajacservice.com",
   address: {
     street: "33, Bazar Rd, Madam Wadi, Santosh Nagar",
     area: "Bandra West",

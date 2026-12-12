@@ -17,6 +17,7 @@ export const metadata = {
   category: "home services",
   ...(baseUrl ? { metadataBase: new URL(baseUrl) } : {}),
   openGraph: {
+    url: "./", // the current page, resolved against metadataBase
     siteName: site.name,
     locale: "en_IN",
     type: "website",

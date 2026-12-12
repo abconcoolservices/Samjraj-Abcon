@@ -9,6 +9,18 @@ const securityHeaders = [
 const nextConfig = {
   poweredByHeader: false,
   images: { qualities: [75, 90] }, // Next 16 only allows the qualities listed here
+  // search engines should see one address: samrajacservice.com -> www.samrajacservice.com
+  // (keep "www" as the primary domain at the host too, otherwise the two redirects would loop)
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "samrajacservice.com" }],
+        destination: "https://www.samrajacservice.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

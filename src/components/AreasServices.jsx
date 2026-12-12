@@ -16,11 +16,19 @@ export default function AreasServices() {
     <section className="mx-auto max-w-[1360px] px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
       <SectionTitle title="AC Services" highlight="Near You" subtitle="What we do and where we do it." />
 
-      <p className="mx-auto mt-6 max-w-4xl text-center text-base leading-relaxed text-muted sm:text-lg">
-        {site.name} is an AC service and repair team based in {site.address.area}, {site.address.city}. We clean, repair,
-        install and shift split and window ACs of all major brands for homes, offices and shops across Bandra, Khar,
-        Santacruz, Mahim and Dadar.
-      </p>
+      <div className="mx-auto mt-6 max-w-4xl space-y-4 text-center text-base leading-relaxed text-muted sm:text-lg">
+        <p>
+          {site.name} offers fast, reliable, and affordable doorstep AC repair and maintenance across Bandra West, Bandra
+          East, Khar, Santacruz, and Mahim. Our expert technicians specialize in Split AC Foam Jet Service, Window AC
+          repair, Cassette AC maintenance, AC gas refilling (R32, R410A, R22), water leakage fixes, PCB repair, and new AC
+          installation.
+        </p>
+        <p>
+          Whether you need home AC servicing near Pali Hill, Linking Road, Carter Road, Khar West, Santacruz West, or
+          commercial office AC service in BKC and Mahim, we provide same-day service with genuine spare parts. Call{" "}
+          {site.name} today for quick cooling solutions!
+        </p>
+      </div>
 
       <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         <div>
