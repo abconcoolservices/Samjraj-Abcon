@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+/* Blue theme (from the design) */
+@theme {
+  --color-brand-950: #0a2a6b;
+  --color-brand-900: #0b3a8f;
+  --color-brand-800: #0d47b0;
+  --color-brand-700: #1257cf;
+  --color-brand-600: #1a66e0;
+  --color-brand-500: #2f7ff0;
+  --color-brand-400: #5b9cf6;
+  --color-brand-300: #93c0fa;
+  --color-brand-200: #c4dcfd;
+  --color-brand-100: #e1edfe;
+  --color-brand-50: #f1f7ff;
+
+  --color-ink: #0f1b3d;
+  --color-muted: #3b4766;
+
+  --shadow-soft: 0 10px 30px -12px rgb(13 71 176 / 0.25);
+  --shadow-card: 0 6px 24px -8px rgb(13 71 176 / 0.18);
+
+  /* Site-wide text scale (about 10% larger than Tailwind's default, same as Authy Foods) */
+  --text-xs: 0.95rem;
+  --text-sm: 1.075rem;
+  --text-base: 1.15rem;
+  --text-lg: 1.3rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.65rem;
+  --text-3xl: 2.05rem;
+  --text-4xl: 2.45rem;
+  --text-5xl: 3.25rem;
+  --text-6xl: 4.1rem;
+
+  /* Nunito looks thin at default weights, so every step is one notch heavier */
+  --font-weight-normal: 600;
+  --font-weight-medium: 700;
+  --font-weight-semibold: 700;
+  --font-weight-bold: 800;
+  --font-weight-extrabold: 900;
+}
+
+@theme inline {
+  --font-sans: var(--font-main), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-main), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  background-color: #fff;
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* ── Blue scrollbar ── */
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-brand-50);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-brand-500), var(--color-brand-900));
+  border: 3px solid var(--color-brand-50);
+  border-radius: 999px;
+}
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: var(--color-brand-600) var(--color-brand-50);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* cool air streaks under the hero AC */
+@keyframes breeze {
+  0% {
+    opacity: 0;
+    transform: translateY(-12px) scaleY(0.6);
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(40px) scaleY(1.15);
+  }
+}
+.breeze {
+  transform-origin: top;
+  animation: breeze 2.6s ease-out var(--delay, 0s) infinite;
+}
+
+/* entrance animations; set --delay per element */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+.anim-rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--delay, 0s) both;
+}
+.anim-pop {
+  animation: pop 0.8s cubic-bezier(0.2, 1.4, 0.4, 1) var(--delay, 0s) both;
+}
+
+/* shine that passes over a button on hover */
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+.shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%);
+  translate: -120% 0;
+  pointer-events: none;
+}
+.shine:hover::after {
+  translate: 120% 0;
+  transition: translate 0.7s ease;
+}
+
+/* reading progress bar at the very top */
+.scroll-progress {
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  @keyframes grow {
+    from {
+      scale: 0 1;
+    }
+  }
+  .scroll-progress {
+    display: block;
+    animation: grow linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+/* FAQ accordion: hide the default marker */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float,
+  .anim-rise,
+  .anim-pop,
+  .breeze {
+    animation: none;
+  }
+  .shine::after {
+    display: none;
+  }
+}
+
+/* ── Themed dropdown lists (<select class="select-themed">) ──
+   Modern Chrome/Edge can style the open list; other browsers keep their own list. */
+.select-themed option {
+  background: #fff;
+  color: var(--color-ink);
+}
+
+@supports (appearance: base-select) {
+  .select-themed,
+  .select-themed::picker(select) {
+    appearance: base-select;
+  }
+
+  .select-themed {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+
+  .select-themed::picker-icon {
+    color: var(--color-brand-600);
+    transition: rotate 0.2s ease;
+  }
+
+  .select-themed:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  .select-themed::picker(select) {
+    margin-top: 0.4rem;
+    max-height: 20rem;
+    padding: 0.4rem;
+    border: 1px solid var(--color-brand-100);
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 24px 50px -20px rgb(13 71 176 / 0.4);
+  }
+
+  .select-themed option {
+    padding: 0.65rem 0.9rem;
+    border-radius: 0.7rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .select-themed option::checkmark {
+    display: none;
+  }
+
+  .select-themed option:hover,
+  .select-themed option:focus-visible {
+    background: var(--color-brand-50);
+    color: var(--color-brand-800);
+  }
+
+  .select-themed option:checked {
+    background: linear-gradient(90deg, var(--color-brand-700), var(--color-brand-500));
+    color: #fff;
+  }
+
+  .select-themed option:disabled {
+    color: rgb(15 27 61 / 0.4);
+    background: transparent;
+  }
+}
