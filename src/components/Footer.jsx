@@ -39,7 +39,7 @@ export default function Footer() {
     <footer className="relative mt-6 overflow-hidden bg-gradient-to-br from-brand-900 via-brand-950 to-[#061c4d] text-brand-100">
       <span aria-hidden="true" className="absolute -left-24 -top-32 h-80 w-80 rounded-full bg-brand-500/20 blur-3xl" />
 
-      <div className="relative mx-auto grid max-w-[1360px] grid-cols-2 gap-x-6 gap-y-10 px-4 py-12 sm:px-6 sm:py-14 lg:grid-cols-[1.1fr_auto_0.8fr_1.1fr_auto_1fr_1.3fr] lg:gap-x-10 lg:px-8">
+      <div className="relative mx-auto grid max-w-[1360px] grid-cols-2 gap-x-6 gap-y-10 px-4 py-12 sm:px-6 sm:py-14 lg:grid-cols-[1.1fr_auto_0.8fr_1.1fr_auto_1.4fr_0.9fr] lg:gap-x-8 lg:px-8">
         <div className="col-span-2 flex items-center justify-center sm:col-span-1 sm:justify-start lg:col-span-1">
           <div className="rounded-2xl bg-white px-5 py-4 shadow-[0_14px_30px_-12px_rgb(0_0_0/0.45)] ring-1 ring-white/60">
             <Logo size="md" />
@@ -78,14 +78,16 @@ export default function Footer() {
 
         <span aria-hidden="true" className="hidden w-px bg-white/20 lg:block" />
 
-        <div>
+        <div className="col-span-2 sm:col-span-1">
           <Heading>Service Areas</Heading>
           <p className="mt-4 flex items-start gap-2 text-sm">
             <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-white" aria-hidden="true" />
             <span>
-              {site.serviceAreas[0]}
-              <br />
-              {site.serviceAreas[1]}
+              {site.serviceAreas.map((line) => (
+                <span key={line} className="block">
+                  {line}
+                </span>
+              ))}
             </span>
           </p>
           <ul className="mt-4 space-y-2 text-sm">

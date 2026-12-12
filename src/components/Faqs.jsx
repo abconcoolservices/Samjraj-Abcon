@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import SectionTitle from "./ui/SectionTitle";
+import FaqLangToggle from "./ui/FaqLangToggle";
 import { faqs as homeFaqs } from "@/data/content";
 
 // Native <details> accordion: works without JavaScript; one `name` per list keeps one answer open at a time
 export function FaqList({ items, name = "faq", firstOpen = true }) {
   return (
     <div className="space-y-3.5">
-      {items.map(({ q, a }, i) => (
+      {items.map(({ q, a, qEn, aEn }, i) => (
         <details
           key={q}
           name={name}
@@ -18,14 +19,20 @@ export function FaqList({ items, name = "faq", firstOpen = true }) {
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-800 font-heading text-sm font-black text-white shadow-[0_6px_14px_-6px_rgb(18_87_207/0.8)]">
               Q
             </span>
-            <span className="flex-1 font-heading text-base font-extrabold text-ink sm:text-lg">{q}</span>
+            <span className="flex-1 font-heading text-base font-extrabold text-ink sm:text-lg">
+              <span lang="en" className="faq-en">{qEn}</span>
+              <span lang="hi-Latn" className="faq-hi">{q}</span>
+            </span>
             <ChevronDown className="h-5 w-5 shrink-0 text-brand-700 transition group-open:rotate-180" strokeWidth={2.5} aria-hidden="true" />
           </summary>
           <div className="flex items-start gap-3.5 px-4 pb-5 pt-3.5 sm:px-6 sm:pb-6">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-100 font-heading text-sm font-black text-brand-700">
               A
             </span>
-            <p className="pt-1.5 text-sm leading-relaxed text-ink/80 sm:text-base">{a}</p>
+            <p className="pt-1.5 text-sm leading-relaxed text-ink/80 sm:text-base">
+              <span lang="en" className="faq-en">{aEn}</span>
+              <span lang="hi-Latn" className="faq-hi">{a}</span>
+            </p>
           </div>
         </details>
       ))}
@@ -38,6 +45,7 @@ export default function Faqs({ items = homeFaqs, title = "Frequently Asked", hig
     <section id="faqs" className="mx-auto max-w-[1360px] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
       <SectionTitle title={title} highlight={highlight} subtitle={subtitle} />
       <div data-reveal="up" className="mt-8">
+        <FaqLangToggle className="mb-5" />
         <FaqList items={items} />
         {showAll && (
           <div className="mt-6 text-center">

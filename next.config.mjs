@@ -8,6 +8,7 @@ const securityHeaders = [
 
 const nextConfig = {
   poweredByHeader: false,
+  images: { qualities: [75, 90] }, // Next 16 only allows the qualities listed here
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

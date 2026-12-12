@@ -1,8 +1,8 @@
-import { site } from "@/data/site";
+import { baseUrl } from "@/data/seo";
 
 export default function robots() {
   return {
     rules: { userAgent: "*", allow: "/" },
-    ...(site.url ? { host: site.url, sitemap: `${site.url}/sitemap.xml` } : {}),
+    ...(baseUrl ? { host: baseUrl, sitemap: `${baseUrl}/sitemap.xml` } : {}),
   };
 }

@@ -33,7 +33,7 @@ export default function WhyChoose() {
                 : "aspect-[1672/941] overflow-hidden rounded-[28px]"
             }`}
           >
-            <SmartImage image={images.whyChoose} sizes="(max-width: 1024px) 100vw, 640px" unoptimized />
+            <SmartImage image={images.whyChoose} sizes="(max-width: 1024px) 100vw, 640px" />
             {!images.whyChoose.src && (
               <Leaf aria-hidden="true" className="absolute bottom-6 left-6 h-16 w-16 text-emerald-400/70" />
             )}

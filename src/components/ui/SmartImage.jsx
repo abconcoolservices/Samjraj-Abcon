@@ -4,7 +4,7 @@ import { ImageIcon } from "lucide-react";
 // cutout: transparent image → shown whole with a soft drop shadow
 // else:   normal photo → cropped to fill its box
 // no src yet → soft blue placeholder so the layout still looks right
-export default function SmartImage({ image, sizes, eager = false, unoptimized = false, className = "" }) {
+export default function SmartImage({ image, sizes, eager = false, quality = 90, className = "" }) {
   if (!image.src) {
     return (
       <div
@@ -24,7 +24,7 @@ export default function SmartImage({ image, sizes, eager = false, unoptimized = 
       alt={image.alt}
       fill
       sizes={sizes}
-      unoptimized={unoptimized}
+      quality={quality}
       {...(eager ? { loading: "eager", fetchPriority: "high" } : {})}
       className={`${image.cutout ? "object-contain drop-shadow-[0_18px_22px_rgba(13,71,176,0.22)]" : "object-cover"} ${className}`}
     />

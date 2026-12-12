@@ -3,6 +3,7 @@ import { CalendarDays, Check, Crown, Phone, Tag, ShieldCheck, Wrench } from "luc
 import InnerHero from "@/components/InnerHero";
 import BookCta from "@/components/BookCta";
 import { FaqList } from "@/components/Faqs";
+import FaqLangToggle from "@/components/ui/FaqLangToggle";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { icons, WhatsAppIcon } from "@/components/ui/Icons";
 import { amcPlans, amcBenefits, faqs } from "@/data/content";
@@ -10,8 +11,7 @@ import { telLink, whatsappLink, messages } from "@/data/site";
 
 export const metadata = {
   title: "AC AMC Plans – Annual Maintenance Contract",
-  description:
-    "Affordable AC annual maintenance contracts (AMC) for homes, offices and shops in Bandra West, Mumbai. Scheduled servicing, priority breakdown visits, all brands.",
+  description: "AC annual maintenance contracts (AMC) for homes, offices and shops in Bandra, Mumbai: scheduled servicing and priority breakdown visits.",
   alternates: { canonical: "/amc-plans" },
 };
 
@@ -35,10 +35,14 @@ const amcFaqs = [
   {
     q: "AMC mein kitni services milti hain?",
     a: "Plan ke hisaab se saal mein 2, 3 ya 4 scheduled services. Aapke AC ki ginti aur use ke hisaab se plan suggest karte hain.",
+    qEn: "How many services are included in an AMC?",
+    aEn: "2, 3 or 4 scheduled services a year, depending on the plan. We suggest one based on the number of ACs and how much you use them.",
   },
   {
     q: "Kya ek se zyada AC ka AMC le sakte hain?",
     a: "Ji haan, ghar, office ya dukaan ke saare ACs ek hi plan mein cover ho sakte hain.",
+    qEn: "Can I take one AMC for more than one AC?",
+    aEn: "Yes, all the ACs in your home, office or shop can be covered in one plan.",
   },
 ];
 
@@ -147,7 +151,7 @@ export default function AmcPage() {
       {/* who it's for */}
       <section className="mx-auto grid max-w-[1360px] items-center gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-2 lg:gap-14 lg:px-8">
         <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] shadow-soft ring-1 ring-brand-100">
-          <Image src="/images/pages/commercial-rooftop.webp" alt="Samraj Abcon technician servicing rooftop commercial AC units" fill sizes="(max-width: 1024px) 100vw, 640px" unoptimized className="object-cover" />
+          <Image src="/images/pages/commercial-rooftop.webp" alt="Samraj Abcon technician servicing rooftop commercial AC units" fill sizes="(max-width: 1024px) 100vw, 640px" quality={90} className="object-cover" />
         </div>
         <div>
           <h2 className="font-heading text-[1.75rem] font-extrabold leading-tight text-ink sm:text-4xl">
@@ -177,6 +181,7 @@ export default function AmcPage() {
       <section className="mx-auto max-w-[1360px] px-4 py-10 sm:px-6 lg:px-8">
         <SectionTitle title="AMC" highlight="FAQs" />
         <div className="mx-auto mt-8 max-w-[1100px]">
+          <FaqLangToggle className="mb-5" />
           <FaqList items={amcFaqs} name="faq-amc" />
         </div>
       </section>

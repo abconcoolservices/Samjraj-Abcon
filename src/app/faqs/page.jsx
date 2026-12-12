@@ -2,6 +2,7 @@ import { Award, CalendarDays, CircleHelp, CreditCard, Layers, MessageCircleQuest
 import InnerHero from "@/components/InnerHero";
 import BookCta from "@/components/BookCta";
 import { FaqList } from "@/components/Faqs";
+import FaqLangToggle from "@/components/ui/FaqLangToggle";
 import { icons, WhatsAppIcon } from "@/components/ui/Icons";
 import { faqs, moreFaqs } from "@/data/content";
 import { services } from "@/data/services";
@@ -34,7 +35,7 @@ const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: groups.flatMap((g) =>
-    g.items.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+    g.items.map(({ qEn, aEn }) => ({ "@type": "Question", name: qEn, acceptedAnswer: { "@type": "Answer", text: aEn } })),
   ),
 };
 
@@ -96,6 +97,7 @@ export default function FaqsPage() {
         </aside>
 
         <div className="min-w-0 space-y-12">
+          <FaqLangToggle className="-mb-6" />
           {groups.map((g, gi) => (
             <div key={g.title} id={slugify(g.title)} className="scroll-mt-28">
               <div className="flex items-stretch gap-3">

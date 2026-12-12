@@ -36,8 +36,8 @@ export default function Symptoms() {
                       src={s.image}
                       alt={s.title}
                       fill
-                      sizes="(max-width: 1024px) 50vw, 400px"
-                      unoptimized
+                      sizes="(max-width: 480px) 100vw, (max-width: 1024px) 50vw, 400px"
+                      quality={90}
                       className="object-cover transition duration-700 group-hover:scale-105"
                     />
                     <span className={`absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-extrabold uppercase tracking-[0.12em] text-white shadow-lg ${look.tag}`}>

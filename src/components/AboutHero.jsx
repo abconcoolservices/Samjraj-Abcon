@@ -21,7 +21,7 @@ export default function AboutHero() {
         sizes="100vw"
         loading="eager"
         fetchPriority="high"
-        unoptimized
+        quality={90}
         className="hidden object-cover object-right lg:block"
       />
       {/* white wash so the text stays readable on the left */}
@@ -95,7 +95,7 @@ export default function AboutHero() {
           alt=""
           fill
           sizes="100vw"
-          unoptimized
+          quality={90}
           className="object-cover object-[78%_center]"
         />
       </div>

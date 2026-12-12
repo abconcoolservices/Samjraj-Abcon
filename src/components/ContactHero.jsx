@@ -107,7 +107,7 @@ export default function ContactHero() {
               sizes="(max-width: 1024px) 100vw, 700px"
               loading="eager"
               fetchPriority="high"
-              unoptimized
+              quality={90}
               className="object-cover object-center"
             />
           </div>

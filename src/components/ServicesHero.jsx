@@ -31,7 +31,7 @@ export default function ServicesHero() {
           sizes="100vw"
           loading="eager"
           fetchPriority="high"
-          unoptimized
+          quality={90}
           className="hidden object-cover object-right lg:block"
         />
         <div aria-hidden="true" className="absolute inset-y-0 left-0 hidden w-[62%] bg-gradient-to-r from-white via-white/85 to-transparent lg:block" />
@@ -86,7 +86,7 @@ export default function ServicesHero() {
 
         {/* phones & tablets: the banner below the text */}
         <div className="relative mt-3 min-h-[9rem] flex-1 max-lg:order-1 max-lg:-mx-4 lg:hidden">
-          <Image src="/images/pages/services-banner.webp" alt="" fill sizes="100vw" unoptimized className="object-cover object-[80%_center]" />
+          <Image src="/images/pages/services-banner.webp" alt="" fill sizes="100vw" quality={90} className="object-cover object-[80%_center]" />
         </div>
       </section>
 

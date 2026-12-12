@@ -6,10 +6,12 @@ import ProcessSteps from "@/components/ProcessSteps";
 import Services from "@/components/Services";
 import BookCta from "@/components/BookCta";
 import { FaqList } from "@/components/Faqs";
+import FaqLangToggle from "@/components/ui/FaqLangToggle";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { icons, WhatsAppIcon } from "@/components/ui/Icons";
 import { services, getService } from "@/data/services";
 import { images } from "@/data/images";
+import { serviceJsonLd } from "@/data/seo";
 import { reasons } from "@/data/content";
 import { site, telLink, whatsappLink, messages } from "@/data/site";
 
@@ -41,7 +43,7 @@ export async function generateMetadata({ params }) {
   if (!s) return {};
   return {
     title: `${s.title} in Bandra West, Mumbai`,
-    description: `${s.tagline} ${s.short} Same-day ${s.title} for all brands in Bandra West & nearby areas. Call ${site.phone}.`,
+    description: `${s.tagline} Same-day service for all brands in Bandra, Khar & Mahim. Call ${site.phone}.`,
     alternates: { canonical: `/services/${s.slug}` },
   };
 }
@@ -55,6 +57,7 @@ export default async function ServicePage({ params }) {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd(s)).replace(/</g, "\\u003c") }} />
       <InnerHero
         crumb={s.title}
         parents={[{ label: "Services", href: "/services" }]}
@@ -115,7 +118,7 @@ export default async function ServicePage({ params }) {
 
         <div className="relative">
           <div className="relative aspect-[4/3] overflow-hidden rounded-[28px] shadow-[0_30px_60px_-25px_rgb(10_42_107/0.5)] ring-1 ring-brand-100">
-            <Image src={images[s.card].src} alt={s.title} fill sizes="(max-width: 1024px) 100vw, 640px" unoptimized className="object-cover" />
+            <Image src={images[s.card].src} alt={s.title} fill sizes="(max-width: 1024px) 100vw, 640px" quality={90} className="object-cover" />
           </div>
           <div className="anim-pop absolute -bottom-6 left-4 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-soft ring-1 ring-brand-100 sm:left-6">
             <span className="flex h-11 w-11 items-center justify-center rounded-full bg-brand-50 text-brand-700">
@@ -187,6 +190,7 @@ export default async function ServicePage({ params }) {
       <section className="mx-auto max-w-[1360px] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <SectionTitle title={s.title} highlight="FAQs" subtitle="Answers to what customers ask most." />
         <div className="mx-auto mt-8 max-w-[1100px]">
+          <FaqLangToggle className="mb-5" />
           <FaqList items={s.faqs} name={`faq-${s.slug}`} />
         </div>
       </section>

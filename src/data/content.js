@@ -81,24 +81,34 @@ export const moreFaqs = {
     {
       q: "Service book kaise karein?",
       a: "Humein call karein ya WhatsApp par message karein — apna area, AC type aur problem batayein. Hum visit ka time confirm kar denge.",
+      qEn: "How do I book a service?",
+      aEn: "Call us or send a WhatsApp message with your area, AC type and problem. We will confirm the visit time.",
     },
     {
       q: "Kya aap Sunday ko bhi aate hain?",
       a: "Ji haan, slot available hone par weekend par bhi visit karte hain. Pehle call karke time confirm kar lein.",
+      qEn: "Do you visit on Sundays?",
+      aEn: "Yes, we also visit on weekends when a slot is available. Please call first to confirm the time.",
     },
     {
       q: "Kaun-kaun se areas cover karte hain?",
       a: "Bandra West aur aas-paas ke areas jaise Khar, Santacruz, Mahim aur Bandra East.",
+      qEn: "Which areas do you cover?",
+      aEn: "Bandra West and nearby areas such as Khar, Santacruz, Mahim and Bandra East.",
     },
   ],
   "Pricing & Payment": [
     {
       q: "Charges kaise pata chalenge?",
       a: "Technician AC check karke problem aur kharcha pehle batata hai. Aapki haan ke baad hi kaam shuru hota hai.",
+      qEn: "How will I know the charges?",
+      aEn: "The technician checks the AC and tells you the problem and the cost first. Work starts only after you agree.",
     },
     {
       q: "Payment kaise kar sakte hain?",
       a: "Kaam hone ke baad cash ya UPI se payment kar sakte hain.",
+      qEn: "How can I pay?",
+      aEn: "You can pay by cash or UPI after the work is done.",
     },
   ],
 };
@@ -107,17 +117,25 @@ export const faqs = [
   {
     q: "Kya aap sabhi brands ke AC repair karte hain?",
     a: "Ji haan, hum Voltas, LG, Samsung, Daikin, Hitachi, Carrier, Blue Star aur sabhi major brands ke Split aur Window AC ki servicing aur repairing karte hain.",
+    qEn: "Do you repair all AC brands?",
+    aEn: "Yes, we service and repair split and window ACs of Voltas, LG, Samsung, Daikin, Hitachi, Carrier, Blue Star and all other major brands.",
   },
   {
     q: "Kya same-day AC service available hai?",
     a: "Ji haan, hum Bandra West, Mumbai aur nearby areas mein fast aur same-day doorstep AC service provide karte hain.",
+    qEn: "Is same-day AC service available?",
+    aEn: "Yes, we provide fast, same-day doorstep AC service in Bandra West, Mumbai and nearby areas.",
   },
   {
     q: "Aap kaun-kaun si AC services dete hain?",
     a: "Hum AC Jet Cleaning, AC Gas Filling, PCB & Cooling Repair, Water Leakage Solution, aur New/Old AC Installation & Shifting ki suvidha dete hain.",
+    qEn: "Which AC services do you offer?",
+    aEn: "We offer AC jet cleaning, AC gas filling, PCB & cooling repair, water leakage solutions, and installation & shifting of new and used ACs.",
   },
   {
     q: "Kya aapke paas AC maintenance (AMC) plans hain?",
     a: "Ji haan, hum ghar, office aur dukaanon ke liye affordable Annual Maintenance Contracts (AMC) bhi offer karte hain.",
+    qEn: "Do you have AC maintenance (AMC) plans?",
+    aEn: "Yes, we also offer affordable Annual Maintenance Contracts (AMC) for homes, offices and shops.",
   },
 ];

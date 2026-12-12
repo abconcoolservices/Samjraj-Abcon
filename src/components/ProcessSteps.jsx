@@ -16,10 +16,10 @@ export default function ProcessSteps({ title = "How It", highlight = "Works", su
                 <div className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-[0_18px_40px_-22px_rgb(10_42_107/0.5)] ring-1 ring-brand-100">
                   <Image
                     src={step.image}
-                    alt=""
+                    alt={step.title}
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
-                    unoptimized
+                    quality={90}
                     className="object-cover transition duration-700 group-hover:scale-105"
                   />
                   <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-brand-950/45 via-transparent to-transparent" />

@@ -1,4 +1,15 @@
 // Business details used across the page. Update them here only.
+
+// Localities around the shop, for the About page and search engines. Remove any the business does not visit.
+export const localityGroups = [
+  {
+    name: "Bandra",
+    places: ["Bandra West", "Bandra East", "Bandra Kurla Complex (BKC)", "Pali Hill", "Carter Road", "Bandstand", "Hill Road", "Linking Road", "Bandra Reclamation", "Kalanagar"],
+  },
+  { name: "Khar & Santacruz", places: ["Khar West", "Khar East", "Khar Station", "Santacruz West", "Santacruz East", "Vile Parle"] },
+  { name: "Mahim & Dadar", places: ["Mahim", "Mahim Station", "Shivaji Park", "Dadar West", "Matunga West"] },
+];
+export const localities = localityGroups.flatMap((g) => g.places);
 export const site = {
   name: "Samraj Abcon AC Service",
   shortName: "Samraj Abcon",
@@ -18,8 +29,8 @@ export const site = {
     state: "Maharashtra",
     pincode: "400050",
   },
-  serviceAreas: ["Bandra West, Mumbai", "& Nearby Areas"],
-  nearbyAreas: ["Khar West", "Santacruz West", "Mahim", "Bandra East", "Khar East", "Dadar West"],
+  serviceAreas: ["Bandra West, Bandra East,", "Mahim Station, Khar Station", "& Nearby Areas, Mumbai"], // one line each
+  nearbyAreas: ["Bandra East", "Mahim Station", "Khar Station"],
 };
 
 const { street, area, city, pincode } = site.address;

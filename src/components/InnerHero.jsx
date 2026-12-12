@@ -121,7 +121,7 @@ export default function InnerHero({
               sizes="(max-width: 1024px) 100vw, 700px"
               loading="eager"
               fetchPriority="high"
-              unoptimized
+              quality={90}
               className={`object-cover ${imagePosition}`}
             />
           </div>

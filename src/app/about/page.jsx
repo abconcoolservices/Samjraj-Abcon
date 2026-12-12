@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Award, Building2, Check, Clock, House, MessageSquareText, Phone, Tag, Zap } from "lucide-react";
 import AboutHero from "@/components/AboutHero";
+import AreasServices from "@/components/AreasServices";
 import ProcessSteps from "@/components/ProcessSteps";
 import Brands from "@/components/Brands";
 import BookCta from "@/components/BookCta";
@@ -11,8 +12,8 @@ import { reasons, values } from "@/data/content";
 import { site, telLink } from "@/data/site";
 
 export const metadata = {
-  title: "About Us",
-  description: `${site.name} is a trusted AC service, repair and installation team in Bandra West, Mumbai, servicing all major brands for homes, offices and shops.`,
+  title: "About Us – AC Service in Bandra, Khar & Mahim",
+  description: "AC cleaning, gas filling, repair, installation, shifting & AMC for all brands in Bandra, Khar, Santacruz, Mahim and Dadar, Mumbai.",
   alternates: { canonical: "/about" },
 };
 
@@ -31,7 +32,7 @@ export default function AboutPage() {
               alt="Samraj Abcon technician arriving for a service visit"
               fill
               sizes="(max-width: 1024px) 100vw, 640px"
-              unoptimized
+              quality={90}
               className="object-cover"
             />
           </div>
@@ -158,7 +159,7 @@ export default function AboutPage() {
           ].map(({ img, icon: Icon, tag, title, text, points, cta, href }) => (
             <article key={tag} className="group flex flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_20px_44px_-24px_rgb(10_42_107/0.45)] ring-1 ring-brand-100 transition duration-300 hover:-translate-y-1.5 hover:shadow-[0_30px_56px_-24px_rgb(10_42_107/0.55)]">
               <div className="relative aspect-[16/9] overflow-hidden">
-                <Image src={img} alt="" fill sizes="(max-width: 768px) 100vw, 620px" unoptimized className="object-cover transition duration-700 group-hover:scale-105" />
+                <Image src={img} alt={`AC service ${title.toLowerCase()} in Mumbai`} fill sizes="(max-width: 768px) 100vw, 620px" quality={90} className="object-cover transition duration-700 group-hover:scale-105" />
                 <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-brand-950/55 via-transparent to-transparent" />
                 <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full bg-white/95 px-4 py-2 text-sm font-extrabold text-brand-800 shadow-md">
                   <Icon className="h-5 w-5 text-brand-600" aria-hidden="true" /> {tag}
@@ -189,6 +190,7 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <AreasServices />
       <ProcessSteps />
       <Brands />
       <BookCta />

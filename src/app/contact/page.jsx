@@ -7,7 +7,7 @@ import { site, phones, fullAddress, mapsUrl, mapEmbedUrl, whatsappLink, messages
 
 export const metadata = {
   title: "Contact Us – Book AC Service",
-  description: `Call ${site.phone} / ${site.phone2} or WhatsApp to book AC service, repair or installation in Bandra West, Mumbai. ${fullAddress}.`,
+  description: `Call ${site.phone} or WhatsApp to book AC service, repair or installation in Bandra, Mumbai. 33, Bazar Rd, Bandra West 400050.`,
   alternates: { canonical: "/contact" },
 };
 

@@ -255,3 +255,14 @@ details > summary::-webkit-details-marker {
     background: transparent;
   }
 }
+
+/* ── FAQ language (ui/FaqLangToggle.jsx): English by default, Hinglish when chosen ── */
+.faq-hi {
+  display: none;
+}
+html[data-faq-lang="hi"] .faq-hi {
+  display: inline;
+}
+html[data-faq-lang="hi"] .faq-en {
+  display: none;
+}

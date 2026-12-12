@@ -4,7 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import FloatButtons from "@/components/FloatButtons";
 import { site } from "@/data/site";
-import { seo, businessJsonLd } from "@/data/seo";
+import { seo, businessJsonLd, baseUrl } from "@/data/seo";
 
 const nunito = Nunito({ subsets: ["latin"], variable: "--font-main" });
 
@@ -14,14 +14,14 @@ export const metadata = {
   keywords: seo.keywords,
   applicationName: site.name,
   robots: { index: true, follow: true },
-  ...(site.url ? { metadataBase: new URL(site.url) } : {}),
+  category: "home services",
+  ...(baseUrl ? { metadataBase: new URL(baseUrl) } : {}),
   openGraph: {
-    title: seo.title,
-    description: seo.description,
     siteName: site.name,
     locale: "en_IN",
     type: "website",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport = { themeColor: "#0d47b0" };

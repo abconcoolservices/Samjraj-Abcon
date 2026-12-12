@@ -29,7 +29,6 @@ export default function Services({ heading = true, exclude }) {
                   <SmartImage
                     image={image}
                     sizes="(max-width: 480px) 100vw, (max-width: 1024px) 50vw, 440px"
-                    unoptimized
                     className={`transition duration-700 group-hover:scale-105 ${image.cutout ? "p-5" : ""}`}
                   />
                   <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-brand-950/25 to-transparent" />
