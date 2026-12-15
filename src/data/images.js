@@ -3,9 +3,8 @@
 // cutout: transparent PNG/WebP → shown whole with a drop shadow. Otherwise the photo is cropped to fill.
 // iconInImage: the photo already has the blue icon badge, so the card does not add its own.
 export const images = {
-  logo: { src: "/images/logo-v2.webp", alt: "Samraj AC Service" },
-  // same logo with white text, for dark backgrounds
-  logoLight: { src: "/images/logo-light-v2.webp", alt: "Samraj AC Service" },
+  // round badge with its own dark background, so it works on light and dark sections alike
+  logo: { src: "/images/logo-v3.webp", alt: "Samraj AC Service" },
 
   // home hero background (left side is kept empty for the text)
   heroBanner: { src: "/images/hero-banner-hd.webp", alt: "Split AC blowing cool air" },

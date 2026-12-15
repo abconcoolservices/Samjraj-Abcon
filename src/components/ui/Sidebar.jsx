@@ -62,7 +62,7 @@ export default function Sidebar({ open, pathname, onClose }) {
       >
         <div className="relative flex items-center justify-between gap-3 overflow-hidden rounded-tl-[32px] bg-gradient-to-br from-brand-700 via-brand-800 to-brand-950 px-5 py-5">
           <span aria-hidden="true" className="absolute -right-10 -top-14 h-40 w-40 rounded-full bg-brand-400/30 blur-2xl" />
-          <div className="relative min-w-0 rounded-xl bg-white px-3 py-2 shadow-[0_10px_24px_-10px_rgb(0_0_0/0.5)]" onClick={onClose}>
+          <div className="relative min-w-0 rounded-full shadow-[0_10px_24px_-10px_rgb(0_0_0/0.6)] ring-2 ring-white/30" onClick={onClose}>
             <Logo size="sm" />
           </div>
           <button
