@@ -48,9 +48,9 @@ export default function Navbar() {
 
               // Services: link + dropdown panel listing every service
               return (
+                // not `relative`: the wide panel is positioned against the header, so it stays centred on screen
                 <li
                   key={l.href}
-                  className="relative"
                   onMouseEnter={() => setDropdown(true)}
                   onMouseLeave={() => setDropdown(false)}
                   onFocus={() => setDropdown(true)}
@@ -66,12 +66,12 @@ export default function Navbar() {
 
                   <div
                     inert={!dropdown}
-                    className={`absolute left-1/2 top-full z-50 w-[720px] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-3 transition duration-200 ${
+                    className={`absolute left-1/2 top-[calc(100%-1.75rem)] z-50 w-[1040px] max-w-[calc(100vw-2rem)] -translate-x-1/2 pt-7 transition duration-200 ${
                       dropdown ? "visible translate-y-0 opacity-100" : "invisible translate-y-2 opacity-0"
                     }`}
                   >
                     <div className="overflow-hidden rounded-2xl bg-white shadow-[0_30px_60px_-20px_rgb(10_42_107/0.45)] ring-1 ring-brand-100">
-                      <ul className="grid grid-cols-2 gap-x-2 gap-y-1 p-3">
+                      <ul className="grid max-h-[calc(100dvh-11rem)] grid-cols-3 gap-1 overflow-y-auto p-3">
                         {services.map((sv) => {
                           const photo = images[sv.card];
                           return (
@@ -79,20 +79,20 @@ export default function Navbar() {
                               <Link
                                 href={`/services/${sv.slug}`}
                                 onClick={() => setDropdown(false)}
-                                className="group flex h-full items-center gap-4 rounded-xl p-2.5 transition hover:bg-brand-50"
+                                className="group flex h-full items-center gap-3 rounded-xl p-2 transition hover:bg-brand-50"
                               >
-                                <span className="relative block h-[5rem] w-[6.75rem] shrink-0 overflow-hidden rounded-xl bg-brand-50 ring-1 ring-brand-100 transition group-hover:ring-brand-400">
+                                <span className="relative block h-[3.25rem] w-[4.25rem] shrink-0 overflow-hidden rounded-xl bg-brand-50 ring-1 ring-brand-100 transition group-hover:ring-brand-400">
                                   <Image
                                     src={photo.src}
                                     alt=""
                                     fill
-                                    sizes="108px"
+                                    sizes="68px"
                                     className="object-cover transition duration-500 group-hover:scale-110"
                                   />
                                 </span>
                                 <span className="min-w-0">
-                                  <span className="block font-heading text-base font-extrabold leading-tight text-ink">{sv.title}</span>
-                                  <span className="mt-1 line-clamp-2 block text-sm leading-snug text-muted">{sv.short}</span>
+                                  <span className="block font-heading text-sm font-extrabold leading-tight text-ink">{sv.title}</span>
+                                  <span className="mt-0.5 line-clamp-2 block text-xs leading-snug text-muted">{sv.short}</span>
                                 </span>
                               </Link>
                             </li>

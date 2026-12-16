@@ -11,6 +11,12 @@ import {
   ArrowLeftRight,
   Settings,
   CalendarDays,
+  Sparkles,
+  Building2,
+  Recycle,
+  Siren,
+  Package,
+  Fan,
 } from "lucide-react";
 
 // Names used in data/content.js → lucide icons
@@ -27,6 +33,12 @@ export const icons = {
   swap: ArrowLeftRight,
   gear: Settings,
   calendar: CalendarDays,
+  sparkles: Sparkles,
+  building: Building2,
+  recycle: Recycle,
+  siren: Siren,
+  package: Package,
+  fan: Fan,
 };
 
 export function FacebookIcon({ className = "h-5 w-5" }) {

@@ -30,7 +30,7 @@ const signTones = [
   { card: "from-violet-50 to-white", tile: "bg-violet-100 text-violet-700" },
 ];
 
-// only the 6 known services exist; any other slug is a 404
+// only the services in data/services.js exist; any other slug is a 404
 export const dynamicParams = false;
 
 export function generateStaticParams() {

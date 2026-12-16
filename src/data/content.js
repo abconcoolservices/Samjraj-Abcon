@@ -92,9 +92,9 @@ export const moreFaqs = {
     },
     {
       q: "Kaun-kaun se areas cover karte hain?",
-      a: "Mumbai mein Bandra West, Bandra East, Mahim Station, Khar Station, Matunga, Dharavi aur aas-paas ke areas.",
+      a: "Mumbai mein Bandra West & East (Pali Hill, Carter Road, Linking Road, Hill Road, Turner Road, Bandstand, Bandra Reclamation, Kalanagar), BKC, Mahim Station, Khar Station, Matunga, Dharavi aur aas-paas ke areas.",
       qEn: "Which areas do you cover?",
-      aEn: "Bandra West, Bandra East, Mahim Station, Khar Station, Matunga, Dharavi and nearby areas in Mumbai.",
+      aEn: "Bandra West & East (Pali Hill, Carter Road, Linking Road, Hill Road, Turner Road, Bandstand, Bandra Reclamation, Kalanagar), BKC, Mahim Station, Khar Station, Matunga, Dharavi and nearby areas in Mumbai.",
     },
   ],
   "Pricing & Payment": [
@@ -128,9 +128,9 @@ export const faqs = [
   },
   {
     q: "Aap kaun-kaun si AC services dete hain?",
-    a: "Hum AC Jet Cleaning, AC Gas Filling, PCB & Cooling Repair, Water Leakage Solution, aur New/Old AC Installation & Shifting ki suvidha dete hain.",
+    a: "Hum AC Jet Cleaning, AC Gas Filling, PCB & Cooling Repair, Water Leakage Solution, AC Installation & Shifting, Sanitization, VRV/VRF & Ductable, Anti-Rust Protection, Old AC Buy/Sell/Rental, Emergency Service, Spare Parts & Piping aur Cassette/Office AC Deep Service ki suvidha dete hain.",
     qEn: "Which AC services do you offer?",
-    aEn: "We offer AC jet cleaning, AC gas filling, PCB & cooling repair, water leakage solutions, and installation & shifting of new and used ACs.",
+    aEn: "We offer AC jet cleaning, AC gas filling, PCB & cooling repair, water leakage solutions, installation & shifting, sanitization, VRV/VRF & ductable AC service, anti-rust protection, old AC buy, sell & rental, emergency service, spare parts & piping, and cassette & office AC deep service.",
   },
   {
     q: "Kya aapke paas AC maintenance (AMC) plans hain?",

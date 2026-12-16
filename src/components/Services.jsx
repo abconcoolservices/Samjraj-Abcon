@@ -6,9 +6,11 @@ import { icons } from "./ui/Icons";
 import { services } from "@/data/services";
 import { images } from "@/data/images";
 
-// Grid of the 6 services; each card opens /services/<slug>. `heading` = false hides the title (used on /services).
+// Grid of services; each card opens /services/<slug>. `heading` = false hides the title (used on /services).
+// `exclude` (a service page) shows the next six services after that one instead of all of them.
 export default function Services({ heading = true, exclude }) {
-  const list = exclude ? services.filter((s) => s.slug !== exclude) : services;
+  const at = services.findIndex((s) => s.slug === exclude);
+  const list = at < 0 ? services : [...services.slice(at + 1), ...services.slice(0, at)].slice(0, 6);
   return (
     <section id="services" className="mx-auto max-w-[1360px] px-4 pb-10 pt-14 sm:px-6 sm:pt-16 lg:px-8 lg:pt-20">
       {heading && (

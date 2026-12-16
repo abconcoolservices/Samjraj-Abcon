@@ -4,7 +4,7 @@
 export const localityGroups = [
   {
     name: "Bandra",
-    places: ["Bandra West", "Bandra East", "Bandra Kurla Complex (BKC)", "Pali Hill", "Carter Road", "Bandstand", "Hill Road", "Linking Road", "Bandra Reclamation", "Kalanagar"],
+    places: ["Bandra West", "Bandra East", "Bandra Kurla Complex (BKC)", "Pali Hill", "Carter Road", "Bandstand", "Hill Road", "Turner Road", "Linking Road", "Bandra Reclamation", "Kalanagar"],
   },
   { name: "Khar & Santacruz", places: ["Khar West", "Khar East", "Khar Station", "Santacruz West", "Santacruz East", "Vile Parle"] },
   { name: "Mahim & Dadar", places: ["Mahim", "Mahim Station", "Dharavi", "Matunga", "Shivaji Park", "Dadar West"] },
@@ -29,8 +29,10 @@ export const site = {
     state: "Maharashtra",
     pincode: "400050",
   },
-  serviceAreas: ["Bandra West, Bandra East,", "Mahim Station, Khar Station,", "Matunga, Dharavi", "& Nearby Areas, Mumbai"], // one line each
-  nearbyAreas: ["Bandra East", "Mahim Station", "Khar Station", "Matunga", "Dharavi"],
+  nearbyAreas: [
+    "Bandra East", "BKC", "Pali Hill", "Carter Road", "Linking Road", "Hill Road", "Turner Road", "Bandstand",
+    "Bandra Reclamation", "Kalanagar", "Mahim Station", "Khar Station", "Matunga", "Dharavi",
+  ],
 };
 
 const { street, area, city, pincode } = site.address;

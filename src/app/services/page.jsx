@@ -7,7 +7,7 @@ import BookCta from "@/components/BookCta";
 
 export const metadata = {
   title: "AC Services in Bandra West, Mumbai",
-  description: "AC jet cleaning, gas filling, PCB & leakage repair, installation and shifting for all brands in Bandra, Mumbai. Same-day doorstep service.",
+  description: "AC cleaning, gas filling, repair, installation, VRV/ductable and cassette AC service for all brands in Bandra & BKC, Mumbai. Same-day visits.",
   alternates: { canonical: "/services" },
 };
 

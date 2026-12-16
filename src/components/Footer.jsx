@@ -39,21 +39,20 @@ export default function Footer() {
     <footer className="relative mt-6 overflow-hidden bg-gradient-to-br from-brand-900 via-brand-950 to-[#061c4d] text-brand-100">
       <span aria-hidden="true" className="absolute -left-24 -top-32 h-80 w-80 rounded-full bg-brand-500/20 blur-3xl" />
 
-      <div className="relative mx-auto grid max-w-[1360px] grid-cols-2 gap-x-6 gap-y-10 px-4 py-12 sm:px-6 sm:py-14 lg:grid-cols-[1.1fr_auto_0.8fr_1.1fr_auto_1.4fr_0.9fr] lg:gap-x-8 lg:px-8">
-        <div className="col-span-2 flex items-center justify-center sm:col-span-1 sm:justify-start lg:col-span-1">
+      {/* top: logo | quick links | services (2 columns) | contact */}
+      <div className="relative mx-auto grid max-w-[1360px] grid-cols-2 gap-x-6 gap-y-10 px-4 pb-10 pt-12 sm:px-6 sm:pt-14 lg:grid-cols-[auto_auto_minmax(0,1fr)_auto] lg:gap-x-10 lg:px-8 xl:gap-x-16">
+        <div className="col-span-2 flex justify-center lg:col-span-1 lg:items-start">
           <div className="rounded-full shadow-[0_14px_30px_-12px_rgb(0_0_0/0.6)] ring-2 ring-white/25">
             <Logo size="lg" />
           </div>
         </div>
 
-        <span aria-hidden="true" className="hidden w-px bg-white/20 lg:block" />
-
         <div>
           <Heading>Quick Links</Heading>
-          <ul className="mt-4 space-y-2 text-sm">
+          <ul className="mt-4 space-y-2.5 text-sm">
             {navLinks.map((l) => (
               <li key={l.href}>
-                <Link href={l.href} className="group inline-flex items-center gap-1 transition hover:text-white">
+                <Link href={l.href} className="group inline-flex items-center gap-1 whitespace-nowrap transition hover:text-white">
                   <ChevronRight className="h-4 w-4 text-brand-300 transition group-hover:translate-x-1" aria-hidden="true" />
                   {l.label}
                 </Link>
@@ -62,13 +61,14 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div>
+        {/* last on phones, so quick links and contact sit side by side */}
+        <div className="order-last col-span-2 lg:order-none lg:col-span-1">
           <Heading>Our Services</Heading>
-          <ul className="mt-4 space-y-2 text-sm">
+          <ul className="mt-4 columns-2 gap-x-6 text-sm [&>li]:mb-2.5 [&>li]:break-inside-avoid">
             {services.map((s) => (
               <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="group inline-flex items-center gap-1 transition hover:text-white">
-                  <ChevronRight className="h-4 w-4 text-brand-300 transition group-hover:translate-x-1" aria-hidden="true" />
+                <Link href={`/services/${s.slug}`} className="group inline-flex items-start gap-1 transition hover:text-white">
+                  <ChevronRight className="mt-0.5 h-4 w-4 shrink-0 text-brand-300 transition group-hover:translate-x-1" aria-hidden="true" />
                   {s.title}
                 </Link>
               </li>
@@ -76,24 +76,12 @@ export default function Footer() {
           </ul>
         </div>
 
-        <span aria-hidden="true" className="hidden w-px bg-white/20 lg:block" />
-
-        <div className="col-span-2 sm:col-span-1">
-          <Heading>Service Areas</Heading>
-          <p className="mt-4 flex items-start gap-2 text-sm">
-            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-white" aria-hidden="true" />
-            <span>
-              {site.serviceAreas.map((line) => (
-                <span key={line} className="block">
-                  {line}
-                </span>
-              ))}
-            </span>
-          </p>
-          <ul className="mt-4 space-y-2 text-sm">
+        <div>
+          <Heading>Call Us</Heading>
+          <ul className="mt-4 space-y-2.5 text-sm">
             {phones.map(({ number, href }) => (
               <li key={number}>
-                <a href={href} className="inline-flex items-center gap-2 transition hover:text-white">
+                <a href={href} className="inline-flex items-center gap-2 whitespace-nowrap font-bold transition hover:text-white">
                   <Phone className="h-4 w-4 text-brand-300" fill="currentColor" aria-hidden="true" /> +91 {number}
                 </a>
               </li>
@@ -120,13 +108,29 @@ export default function Footer() {
             </a>
           </div>
         </div>
+      </div>
 
-        <div className="relative col-span-2 hidden h-36 self-end sm:block lg:col-span-1 xl:h-40">
-          {images.footerSkyline.src ? (
-            <SmartImage image={images.footerSkyline} sizes="420px" className="object-contain object-bottom" />
-          ) : (
-            <Skyline className="absolute inset-0 h-full w-full text-white/60" />
-          )}
+      {/* bottom: service areas | skyline */}
+      <div className="relative mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8">
+        <div className="grid items-end gap-8 border-t border-white/15 py-8 lg:grid-cols-[minmax(0,1fr)_340px]">
+          <div className="self-center">
+            <Heading>Service Areas</Heading>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {[site.address.area, ...site.nearbyAreas, "& Nearby Areas, Mumbai"].map((area) => (
+                <li key={area} className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-white ring-1 ring-white/15">
+                  <MapPin className="h-3.5 w-3.5 text-brand-300" aria-hidden="true" /> {area}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="relative hidden h-32 lg:block">
+            {images.footerSkyline.src ? (
+              <SmartImage image={images.footerSkyline} sizes="340px" className="object-contain object-bottom" />
+            ) : (
+              <Skyline className="absolute inset-0 h-full w-full text-white/60" />
+            )}
+          </div>
         </div>
       </div>
 

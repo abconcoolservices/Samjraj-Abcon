@@ -37,25 +37,27 @@ export default function InnerHero({
 
       <div className="relative mx-auto flex w-full max-w-[1360px] grid-cols-[minmax(0,1fr)] flex-col justify-center px-4 py-3 max-lg:min-h-0 max-lg:flex-1 sm:px-6 lg:grid lg:items-center lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-6 lg:px-8 lg:pb-32 lg:pt-12">
         <div className="contents lg:relative lg:z-10 lg:block">
-          <nav aria-label="Breadcrumb" className="anim-rise">
-            <ol className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-ink shadow-card ring-1 ring-brand-100">
-              <li className="flex items-center gap-1.5">
-                <Home className="h-4 w-4 text-brand-600" aria-hidden="true" />
-                <Link href="/" className="transition hover:text-brand-700">
-                  Home
+          {/* always one line: a long page name is cut with "…" (the full name is in the heading below) */}
+          <nav aria-label="Breadcrumb" className="anim-rise min-w-0">
+            <ol className="inline-flex max-w-full items-center whitespace-nowrap gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-bold text-ink shadow-card ring-1 ring-brand-100">
+              <li className="flex shrink-0 items-center">
+                <Link href="/" className="flex items-center gap-1.5 transition hover:text-brand-700">
+                  <Home className="h-4 w-4 text-brand-600" aria-hidden="true" />
+                  {/* icon only on phones, to leave room for the page name */}
+                  <span className="max-sm:sr-only">Home</span>
                 </Link>
               </li>
               {parents.map((c) => (
-                <li key={c.href} className="flex items-center gap-1.5">
+                <li key={c.href} className="flex shrink-0 items-center gap-1.5">
                   <ChevronRight className="h-4 w-4 text-brand-400" aria-hidden="true" />
                   <Link href={c.href} className="transition hover:text-brand-700">
                     {c.label}
                   </Link>
                 </li>
               ))}
-              <li className="flex items-center gap-1.5">
-                <ChevronRight className="h-4 w-4 text-brand-400" aria-hidden="true" />
-                <span aria-current="page" className="text-brand-800">
+              <li className="flex min-w-0 items-center gap-1.5">
+                <ChevronRight className="h-4 w-4 shrink-0 text-brand-400" aria-hidden="true" />
+                <span aria-current="page" className="truncate text-brand-800">
                   {crumb}
                 </span>
               </li>
